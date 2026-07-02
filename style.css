@@ -1,0 +1,227 @@
+/* ============================================
+   style.css — Premium Minimalist 桌面时钟样式
+   基于 CSS Variables 实现日夜模式平滑切换
+   ============================================ */
+
+/* ----- CSS 变量：白昼模式 (默认) ----- */
+:root,
+[data-theme="light"] {
+  --bg-primary: #F5F5F7;
+  --bg-secondary: rgba(245, 245, 247, 0.72);
+  --text-primary: #1C1C1E;
+  --text-secondary: #6E6E73;
+  --text-tertiary: #AEAEB2;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.08);
+  --border-color: rgba(0, 0, 0, 0.06);
+  --button-bg: rgba(0, 0, 0, 0.04);
+  --button-hover: rgba(0, 0, 0, 0.08);
+  --button-active: rgba(0, 0, 0, 0.12);
+  --icon-color: #6E6E73;
+  --glass-blur: blur(40px);
+}
+
+/* ----- CSS 变量：深色模式 ----- */
+[data-theme="dark"] {
+  --bg-primary: #1C1C1E;
+  --bg-secondary: rgba(28, 28, 30, 0.72);
+  --text-primary: #F5F5F7;
+  --text-secondary: #98989D;
+  --text-tertiary: #636366;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.32);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --button-bg: rgba(255, 255, 255, 0.06);
+  --button-hover: rgba(255, 255, 255, 0.12);
+  --button-active: rgba(255, 255, 255, 0.18);
+  --icon-color: #98989D;
+  --glass-blur: blur(40px);
+}
+
+/* ==================== 全局重置 ==================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* 优雅的数字等宽字体栈 */
+  font-family:
+    'SF Pro Display',
+    'Inter',
+    'Helvetica Neue',
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+
+  /* 数字使用等宽变体，避免时间跳动时布局偏移 */
+  font-variant-numeric: tabular-nums;
+  -moz-font-feature-settings: "tnum";
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
+
+  /* 抗锯齿 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 20px;
+}
+
+/* ==================== 毛玻璃主容器 ==================== */
+
+.clock-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  /* 毛玻璃效果 */
+  background: var(--bg-secondary);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+
+  /* 柔和圆角 */
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+
+  /* 细腻阴影 */
+  box-shadow: var(--shadow-sm), var(--shadow-md), var(--shadow-lg);
+
+  /* 内边距 */
+  padding: 40px 56px;
+
+  /* 平滑过渡 (主题切换) */
+  transition:
+    background 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+    box-shadow 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* 整个容器可拖拽移动窗口 */
+  -webkit-app-region: drag;
+  pointer-events: all;
+}
+
+/* ==================== 时间显示 ==================== */
+
+.time-display {
+  font-size: 88px;
+  font-weight: 275; /* SF Pro Display Light — 极细字重呈现高级感 */
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text-primary);
+
+  /* 时间切换时的平滑过渡 */
+  transition:
+    color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 0.3s ease;
+}
+
+/* ==================== 日期显示 ==================== */
+
+.date-display {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--text-secondary);
+
+  transition: color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ==================== 主题切换按钮 ==================== */
+
+.theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--button-bg);
+  color: var(--icon-color);
+  cursor: pointer;
+
+  /* 平滑过渡 */
+  transition:
+    background 0.3s ease,
+    color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 0.2s ease;
+
+  /* 按钮不可被拖拽 */
+  -webkit-app-region: no-drag;
+  pointer-events: all;
+}
+
+.theme-toggle:hover {
+  background: var(--button-hover);
+  transform: scale(1.08);
+}
+
+.theme-toggle:active {
+  background: var(--button-active);
+  transform: scale(0.94);
+}
+
+/* 默认显示太阳图标 (浅色模式)，隐藏月亮 */
+.icon-sun { display: block; }
+.icon-moon { display: none; }
+
+/* 深色模式：显示月亮，隐藏太阳 */
+[data-theme="dark"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: block; }
+
+/* ==================== 呼吸感动画 ==================== */
+
+/* 秒数变化时的微妙脉冲 — 通过 JS 动态添加 class 触发 */
+.time-display.pulse {
+  animation: breath 0.6s ease-out;
+}
+
+@keyframes breath {
+  0%   { opacity: 0.96; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.96; }
+}
+
+/* 窗口首次加载时的淡入 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.clock-container {
+  animation: fadeIn 0.7s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "desktop-clock",
+  "version": "1.0.0",
+  "description": "精致简约的高级桌面时钟",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
