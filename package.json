@@ -1,10 +1,11 @@
 {
   "name": "desktop-clock",
-  "version": "1.0.0",
-  "description": "精致简约的高级桌面时钟",
+  "version": "2.0.0",
+  "description": "极简高级桌面时钟 — 多态时钟 · 世界时钟 · 智能闹钟 · 专业计时",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dev": "electron . --dev"
   },
   "author": "",
   "license": "MIT",

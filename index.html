@@ -1,40 +1,209 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
   <title>桌面时钟</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== 主题切换按钮 ===== -->
-  <button class="theme-toggle" id="themeToggle" title="切换日夜模式">
-    <!-- 太阳图标 (浅色模式显示) -->
-    <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="5"/>
-      <line x1="12" y1="1" x2="12" y2="3"/>
-      <line x1="12" y1="21" x2="12" y2="23"/>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-      <line x1="1" y1="12" x2="3" y2="12"/>
-      <line x1="21" y1="12" x2="23" y2="12"/>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-    </svg>
-    <!-- 月亮图标 (深色模式显示) -->
-    <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-    </svg>
-  </button>
-
-  <!-- ===== 主时间容器 ===== -->
-  <div class="clock-container">
-    <!-- 时间 -->
-    <div class="time-display" id="timeDisplay">00:00:00</div>
-    <!-- 日期 -->
-    <div class="date-display" id="dateDisplay">2026年1月1日 星期四</div>
+  <!-- ==================== 标题栏 ==================== -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-drag"></div>
+    <div class="titlebar-controls">
+      <button class="ctrl-btn ctrl-always-on-top" id="btnAlwaysOnTop" title="窗口置顶">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><polyline points="18 11 12 5 6 11"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn ctrl-theme" id="btnTheme" title="切换主题">
+        <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn ctrl-min" id="btnMin" title="最小化">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn ctrl-max" id="btnMax" title="最大化">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="4" y="4" width="16" height="16" rx="2"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn ctrl-close" id="btnClose" title="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
   </div>
+
+  <!-- ==================== 主体布局 ==================== -->
+  <div class="app-main">
+
+    <!-- ── 侧边导航栏 ── -->
+    <nav class="sidebar" id="sidebar">
+      <button class="nav-btn active" data-tab="clock" title="时钟">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </button>
+      <button class="nav-btn" data-tab="world" title="世界时钟">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </button>
+      <button class="nav-btn" data-tab="alarms" title="闹钟">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><path d="M4.5 5.5 2 3"/><path d="M19.5 5.5 22 3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="8" y1="21" x2="16" y2="21"/>
+        </svg>
+      </button>
+      <button class="nav-btn" data-tab="timer" title="计时器">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="12" y1="5" x2="12" y2="5.01"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- ── 内容区域 ── -->
+    <div class="content" id="content">
+
+      <!-- ========== 模块 A：多态时钟 ========== -->
+      <section class="panel active" id="panel-clock">
+        <!-- 时钟模式子标签 -->
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-clock-mode="digital">数字</button>
+          <button class="sub-tab" data-clock-mode="analog">指针</button>
+          <button class="sub-tab" data-clock-mode="flip">翻页</button>
+        </div>
+
+        <!-- 数字时钟 -->
+        <div class="clock-mode active" id="mode-digital">
+          <div class="digital-time" id="digitalTime">00:00:00</div>
+          <div class="digital-date" id="digitalDate">2026年7月2日 星期四</div>
+        </div>
+
+        <!-- 指针时钟 -->
+        <div class="clock-mode" id="mode-analog">
+          <svg class="analog-svg" id="analogSvg" viewBox="0 0 280 280">
+            <!-- 刻度 -->
+            <g id="tickMarks"></g>
+            <!-- 时针 -->
+            <line class="hand hour-hand" id="handHour" x1="140" y1="140" x2="140" y2="70" />
+            <!-- 分针 -->
+            <line class="hand minute-hand" id="handMinute" x1="140" y1="140" x2="140" y2="42" />
+            <!-- 秒针 -->
+            <line class="hand second-hand" id="handSecond" x1="140" y1="156" x2="140" y2="36" />
+            <!-- 中心圆 -->
+            <circle class="center-dot" cx="140" cy="140" r="5" />
+          </svg>
+        </div>
+
+        <!-- 翻页时钟 -->
+        <div class="clock-mode" id="mode-flip">
+          <div class="flip-clock" id="flipClock">
+            <div class="flip-unit">
+              <div class="flip-card" data-digit="0"><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+              <div class="flip-card" data-digit="0"><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+              <span class="flip-label">时</span>
+            </div>
+            <div class="flip-sep">:</div>
+            <div class="flip-unit">
+              <div class="flip-card" data-digit="0"><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+              <div class="flip-card" data-digit="0"><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+              <span class="flip-label">分</span>
+            </div>
+            <div class="flip-sep">:</div>
+            <div class="flip-unit">
+              <div class="flip-card" data-digit="0"><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+              <div class="flip-card" data-digit="0"><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+              <span class="flip-label">秒</span>
+            </div>
+          </div>
+          <div class="digital-date" id="flipDate">2026年7月2日 星期四</div>
+        </div>
+      </section>
+
+      <!-- ========== 模块 B：世界时钟 ========== -->
+      <section class="panel" id="panel-world">
+        <div class="world-list" id="worldList">
+          <!-- JS 动态生成 -->
+        </div>
+      </section>
+
+      <!-- ========== 模块 C：智能闹钟 ========== -->
+      <section class="panel" id="panel-alarms">
+        <div class="alarm-form">
+          <input type="time" id="alarmTime" class="alarm-time-input" step="1" />
+          <input type="text" id="alarmLabel" class="alarm-label-input" placeholder="闹钟备注…" maxlength="20" />
+          <button class="btn-primary" id="btnAddAlarm">添加</button>
+        </div>
+        <div class="alarm-list" id="alarmList">
+          <!-- JS 动态生成 -->
+        </div>
+      </section>
+
+      <!-- ========== 模块 D：计时器 & 秒表 ========== -->
+      <section class="panel" id="panel-timer">
+        <div class="timer-tabs">
+          <button class="sub-tab active" data-timer-mode="timer">倒计时</button>
+          <button class="sub-tab" data-timer-mode="stopwatch">秒表</button>
+        </div>
+
+        <!-- 倒计时 -->
+        <div class="timer-mode active" id="mode-timer">
+          <div class="timer-ring-container">
+            <svg class="timer-ring" id="timerRing" viewBox="0 0 200 200">
+              <circle class="ring-bg" cx="100" cy="100" r="90" />
+              <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90"
+                      stroke-dasharray="565.49" stroke-dashoffset="0" />
+            </svg>
+            <div class="timer-ring-text" id="timerDisplay">00:00:00</div>
+          </div>
+          <div class="timer-inputs" id="timerInputs">
+            <div class="time-input-group">
+              <input type="number" id="timerHours" min="0" max="99" value="0" placeholder="时" />
+              <span>时</span>
+            </div>
+            <div class="time-input-group">
+              <input type="number" id="timerMinutes" min="0" max="59" value="5" placeholder="分" />
+              <span>分</span>
+            </div>
+            <div class="time-input-group">
+              <input type="number" id="timerSeconds" min="0" max="59" value="0" placeholder="秒" />
+              <span>秒</span>
+            </div>
+          </div>
+          <div class="timer-actions">
+            <button class="btn-primary" id="btnTimerStart">开始</button>
+            <button class="btn-secondary" id="btnTimerPause" disabled>暂停</button>
+            <button class="btn-secondary" id="btnTimerReset">重置</button>
+          </div>
+        </div>
+
+        <!-- 秒表 -->
+        <div class="timer-mode" id="mode-stopwatch">
+          <div class="stopwatch-display" id="stopwatchDisplay">00:00:00.00</div>
+          <div class="timer-actions">
+            <button class="btn-primary" id="btnSWStart">开始</button>
+            <button class="btn-secondary" id="btnSWPause" disabled>暂停</button>
+            <button class="btn-secondary" id="btnSWLap">计次</button>
+            <button class="btn-secondary" id="btnSWReset">重置</button>
+          </div>
+          <div class="lap-list" id="lapList">
+            <!-- JS 动态生成 -->
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /content -->
+  </div><!-- /app-main -->
 
   <script src="renderer.js"></script>
 </body>

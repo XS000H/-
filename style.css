@@ -1,227 +1,536 @@
-/* ============================================
-   style.css — Premium Minimalist 桌面时钟样式
-   基于 CSS Variables 实现日夜模式平滑切换
-   ============================================ */
+/* ============================================================
+   style.css — 桌面时钟 · 极简高级美学
+   毛玻璃 · 日夜双主题 · CSS 变量驱动 · 动画引擎
+   ============================================================ */
 
-/* ----- CSS 变量：白昼模式 (默认) ----- */
+/* ── CSS 变量：浅色主题 (Cream) ── */
 :root,
 [data-theme="light"] {
-  --bg-primary: #F5F5F7;
-  --bg-secondary: rgba(245, 245, 247, 0.72);
+  --bg-body: #EDEDF0;
+  --bg-glass: rgba(237, 237, 240, 0.78);
+  --bg-card: rgba(255, 255, 255, 0.55);
+  --bg-card-hover: rgba(255, 255, 255, 0.78);
+  --bg-input: rgba(0, 0, 0, 0.04);
+  --bg-input-focus: rgba(0, 0, 0, 0.06);
+  --bg-nav: rgba(237, 237, 240, 0.65);
+  --bg-btn: rgba(0, 0, 0, 0.05);
+  --bg-btn-hover: rgba(0, 0, 0, 0.10);
+  --bg-btn-active: rgba(0, 0, 0, 0.15);
+  --bg-ctrl-hover: rgba(0, 0, 0, 0.06);
+  --bg-switch-off: rgba(0, 0, 0, 0.10);
+  --bg-switch-on: #1C1C1E;
   --text-primary: #1C1C1E;
   --text-secondary: #6E6E73;
   --text-tertiary: #AEAEB2;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.08);
-  --border-color: rgba(0, 0, 0, 0.06);
-  --button-bg: rgba(0, 0, 0, 0.04);
-  --button-hover: rgba(0, 0, 0, 0.08);
-  --button-active: rgba(0, 0, 0, 0.12);
-  --icon-color: #6E6E73;
-  --glass-blur: blur(40px);
+  --accent: #3A7BF7;
+  --accent-dim: rgba(58, 123, 247, 0.15);
+  --danger: #E54545;
+  --danger-hover: #C73A3A;
+  --border: rgba(0, 0, 0, 0.07);
+  --border-light: rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+  --glass-blur: blur(32px);
+  --ring-bg: rgba(0, 0, 0, 0.06);
+  --flip-bg: #E8E8EC;
+  --flip-text: #1C1C1E;
+  --flip-shadow: rgba(0,0,0,0.10);
+  --hand-hour: #1C1C1E;
+  --hand-minute: #3A3A3C;
+  --hand-second: #E54545;
+  --tick-color: rgba(0,0,0,0.14);
 }
 
-/* ----- CSS 变量：深色模式 ----- */
+/* ── CSS 变量：深色主题 (Obsidian) ── */
 [data-theme="dark"] {
-  --bg-primary: #1C1C1E;
-  --bg-secondary: rgba(28, 28, 30, 0.72);
+  --bg-body: #0D0D0F;
+  --bg-glass: rgba(13, 13, 15, 0.82);
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --bg-input: rgba(255, 255, 255, 0.05);
+  --bg-input-focus: rgba(255, 255, 255, 0.09);
+  --bg-nav: rgba(13, 13, 15, 0.70);
+  --bg-btn: rgba(255, 255, 255, 0.06);
+  --bg-btn-hover: rgba(255, 255, 255, 0.12);
+  --bg-btn-active: rgba(255, 255, 255, 0.18);
+  --bg-ctrl-hover: rgba(255, 255, 255, 0.08);
+  --bg-switch-off: rgba(255, 255, 255, 0.10);
+  --bg-switch-on: #F5F5F7;
   --text-primary: #F5F5F7;
   --text-secondary: #98989D;
   --text-tertiary: #636366;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
-  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.24);
-  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.32);
-  --border-color: rgba(255, 255, 255, 0.08);
-  --button-bg: rgba(255, 255, 255, 0.06);
-  --button-hover: rgba(255, 255, 255, 0.12);
-  --button-active: rgba(255, 255, 255, 0.18);
-  --icon-color: #98989D;
-  --glass-blur: blur(40px);
+  --accent: #5E9AFF;
+  --accent-dim: rgba(94, 154, 255, 0.15);
+  --danger: #FF5A5A;
+  --danger-hover: #E04848;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.04);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.18);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.30);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.45);
+  --glass-blur: blur(36px);
+  --ring-bg: rgba(255, 255, 255, 0.06);
+  --flip-bg: #1C1C20;
+  --flip-text: #F5F5F7;
+  --flip-shadow: rgba(0,0,0,0.40);
+  --hand-hour: #EAEAEE;
+  --hand-minute: #B0B0B8;
+  --hand-second: #FF5A5A;
+  --tick-color: rgba(255,255,255,0.12);
 }
 
 /* ==================== 全局重置 ==================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body {
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-
-  /* 优雅的数字等宽字体栈 */
-  font-family:
-    'SF Pro Display',
-    'Inter',
-    'Helvetica Neue',
-    'Segoe UI',
-    'PingFang SC',
-    'Microsoft YaHei',
-    sans-serif;
-
-  /* 数字使用等宽变体，避免时间跳动时布局偏移 */
+  user-select: none; -webkit-user-select: none;
+  font-family: 'SF Pro Display', 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-variant-numeric: tabular-nums;
-  -moz-font-feature-settings: "tnum";
-  -webkit-font-feature-settings: "tnum";
   font-feature-settings: "tnum";
-
-  /* 抗锯齿 */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  background: transparent;
+  border-radius: 16px;
+  transition: color 0.5s ease;
 }
 
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border-radius: 20px;
-}
-
-/* ==================== 毛玻璃主容器 ==================== */
-
-.clock-container {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-
-  /* 毛玻璃效果 */
-  background: var(--bg-secondary);
+  display: flex; flex-direction: column;
+  background: var(--bg-glass);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-
-  /* 柔和圆角 */
-  border-radius: 20px;
-  border: 1px solid var(--border-color);
-
-  /* 细腻阴影 */
-  box-shadow: var(--shadow-sm), var(--shadow-md), var(--shadow-lg);
-
-  /* 内边距 */
-  padding: 40px 56px;
-
-  /* 平滑过渡 (主题切换) */
-  transition:
-    background 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
-    border-color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
-    box-shadow 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
-
-  /* 整个容器可拖拽移动窗口 */
-  -webkit-app-region: drag;
-  pointer-events: all;
-}
-
-/* ==================== 时间显示 ==================== */
-
-.time-display {
-  font-size: 88px;
-  font-weight: 275; /* SF Pro Display Light — 极细字重呈现高级感 */
-  letter-spacing: -0.02em;
-  line-height: 1;
+  border: 1px solid var(--border);
+  border-radius: 16px;
   color: var(--text-primary);
-
-  /* 时间切换时的平滑过渡 */
   transition:
-    color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
-    opacity 0.3s ease;
+    background 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
+    color 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-/* ==================== 日期显示 ==================== */
-
-.date-display {
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  color: var(--text-secondary);
-
-  transition: color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+/* ==================== 标题栏 ==================== */
+.titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 38px; padding: 0 8px 0 16px;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
 }
-
-/* ==================== 主题切换按钮 ==================== */
-
-.theme-toggle {
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  z-index: 3;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  background: var(--button-bg);
-  color: var(--icon-color);
-  cursor: pointer;
-
-  /* 平滑过渡 */
-  transition:
-    background 0.3s ease,
-    color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
-    transform 0.2s ease;
-
-  /* 按钮不可被拖拽 */
+.titlebar-drag { flex: 1; height: 100%; }
+.titlebar-controls {
+  display: flex; gap: 2px;
   -webkit-app-region: no-drag;
-  pointer-events: all;
+}
+.ctrl-btn {
+  width: 32px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ctrl-btn:hover { background: var(--bg-ctrl-hover); color: var(--text-primary); }
+.ctrl-btn.ctrl-close:hover { background: var(--danger); color: #fff; }
+.ctrl-btn.ctrl-always-on-top.active { color: var(--accent); }
+
+/* 主题图标切换 */
+[data-theme="dark"] .ico-sun { display: none; }
+[data-theme="dark"] .ico-moon { display: block; }
+[data-theme="light"] .ico-sun { display: block; }
+[data-theme="light"] .ico-moon { display: none; }
+
+/* ==================== 主体布局 ==================== */
+.app-main {
+  display: flex; flex: 1; overflow: hidden;
+  border-radius: 0 0 16px 16px;
 }
 
-.theme-toggle:hover {
-  background: var(--button-hover);
-  transform: scale(1.08);
+/* ── 侧边导航栏 ── */
+.sidebar {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; padding: 8px 6px;
+  background: var(--bg-nav);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-right: 1px solid var(--border-light);
+  transition: background 0.5s ease, border-color 0.5s ease;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+.nav-btn {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 10px;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+.nav-btn:hover { background: var(--bg-btn); color: var(--text-primary); }
+.nav-btn.active { background: var(--accent-dim); color: var(--accent); }
+
+/* ── 内容区域 ── */
+.content {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  padding: 12px 20px 20px;
+  -webkit-app-region: no-drag;
 }
 
-.theme-toggle:active {
-  background: var(--button-active);
-  transform: scale(0.94);
+/* 滚动条美化 */
+.content::-webkit-scrollbar { width: 4px; }
+.content::-webkit-scrollbar-track { background: transparent; }
+.content::-webkit-scrollbar-thumb {
+  background: var(--border); border-radius: 99px;
+}
+.content::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+/* ── Panel 切换 ── */
+.panel { display: none; flex-direction: column; gap: 16px; }
+.panel.active { display: flex; }
+
+/* ==================== 子标签 (时钟模式 / 计时器模式) ==================== */
+.sub-tabs, .timer-tabs {
+  display: flex; gap: 4px;
+  padding: 4px;
+  background: var(--bg-input);
+  border-radius: 10px;
+  align-self: center;
+}
+.sub-tab {
+  padding: 6px 16px; border: none; border-radius: 7px;
+  background: transparent; color: var(--text-secondary);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+.sub-tab:hover { color: var(--text-primary); }
+.sub-tab.active {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
 }
 
-/* 默认显示太阳图标 (浅色模式)，隐藏月亮 */
-.icon-sun { display: block; }
-.icon-moon { display: none; }
+/* ==================== 模块 A：多态时钟 ==================== */
+.clock-mode { display: none; flex-direction: column; align-items: center; gap: 12px; }
+.clock-mode.active { display: flex; }
 
-/* 深色模式：显示月亮，隐藏太阳 */
-[data-theme="dark"] .icon-sun { display: none; }
-[data-theme="dark"] .icon-moon { display: block; }
-
-/* ==================== 呼吸感动画 ==================== */
-
-/* 秒数变化时的微妙脉冲 — 通过 JS 动态添加 class 触发 */
-.time-display.pulse {
-  animation: breath 0.6s ease-out;
+/* 数字时钟 */
+.digital-time {
+  font-size: 72px; font-weight: 230; letter-spacing: -0.03em;
+  line-height: 1; color: var(--text-primary);
+  transition: color 0.5s ease;
+}
+.digital-date {
+  font-size: 15px; font-weight: 400; letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  transition: color 0.5s ease;
 }
 
-@keyframes breath {
-  0%   { opacity: 0.96; }
-  50%  { opacity: 1; }
-  100% { opacity: 0.96; }
+/* 指针时钟 */
+.analog-svg { width: 240px; height: 240px; }
+.hand {
+  stroke-linecap: round;
+  transition: stroke 0.5s ease;
+}
+.hour-hand { stroke: var(--hand-hour); stroke-width: 5; }
+.minute-hand { stroke: var(--hand-minute); stroke-width: 3.5; }
+.second-hand { stroke: var(--hand-second); stroke-width: 1.8; }
+.center-dot { fill: var(--hand-second); transition: fill 0.5s ease; }
+
+/* 翻页时钟 */
+.flip-clock {
+  display: flex; align-items: flex-start; gap: 6px;
+}
+.flip-unit { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.flip-card {
+  position: relative;
+  width: 64px; height: 88px;
+  background: var(--flip-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--flip-shadow), inset 0 1px 0 rgba(255,255,255,0.05);
+  overflow: hidden;
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+.flip-top, .flip-bottom {
+  position: absolute; left: 0; width: 100%; height: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; font-weight: 500; font-family: 'SF Mono', 'Roboto Mono', 'Consolas', monospace;
+  color: var(--flip-text);
+  transition: color 0.5s ease;
+}
+.flip-top {
+  top: 0; align-items: flex-end; padding-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  background: var(--flip-bg);
+  border-radius: 8px 8px 0 0;
+}
+.flip-bottom {
+  top: 50%; align-items: flex-start; padding-top: 2px;
+  background: var(--flip-bg);
+  border-radius: 0 0 8px 8px;
+}
+.flip-card.flipping .flip-top {
+  animation: flipTop 0.4s ease-in both;
+}
+.flip-card.flipping .flip-bottom {
+  animation: flipBottom 0.4s ease-out 0.4s both;
+}
+@keyframes flipTop {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); opacity: 0; }
+}
+@keyframes flipBottom {
+  0% { transform: rotateX(90deg); opacity: 0; }
+  100% { transform: rotateX(0deg); }
+}
+.flip-sep {
+  font-size: 52px; font-weight: 200; line-height: 88px;
+  color: var(--text-primary); transition: color 0.5s ease;
+}
+.flip-label {
+  font-size: 11px; color: var(--text-tertiary);
+  letter-spacing: 0.05em; text-transform: uppercase;
+  transition: color 0.5s ease;
 }
 
-/* 窗口首次加载时的淡入 */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+/* 数字时钟呼吸动画 */
+@keyframes breathPulse {
+  0% { opacity: 0.92; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.002); }
+  100% { opacity: 0.92; transform: scale(1); }
+}
+.digital-time.pulse { animation: breathPulse 1s ease-out; }
+
+/* ==================== 模块 B：世界时钟 ==================== */
+.world-list { display: flex; flex-direction: column; gap: 10px; }
+.world-card {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.world-card:hover { background: var(--bg-card-hover); box-shadow: var(--shadow-sm); }
+.world-card-left { display: flex; flex-direction: column; gap: 2px; }
+.world-card-city {
+  font-size: 15px; font-weight: 600; color: var(--text-primary);
+  transition: color 0.5s ease;
+}
+.world-card-offset {
+  font-size: 12px; color: var(--text-tertiary);
+  transition: color 0.5s ease;
+}
+.world-card-time {
+  font-size: 22px; font-weight: 350; font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  transition: color 0.5s ease;
 }
 
-.clock-container {
-  animation: fadeIn 0.7s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+/* ==================== 模块 C：闹钟 ==================== */
+.alarm-form {
+  display: flex; gap: 8px; align-items: center;
+}
+.alarm-time-input {
+  width: 110px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-input); color: var(--text-primary);
+  font-size: 14px; font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+.alarm-time-input:focus { border-color: var(--accent); background: var(--bg-input-focus); }
+.alarm-label-input {
+  flex: 1; padding: 8px 12px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-input); color: var(--text-primary);
+  font-size: 13px; font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+.alarm-label-input:focus { border-color: var(--accent); background: var(--bg-input-focus); }
+.alarm-label-input::placeholder { color: var(--text-tertiary); }
+
+.alarm-list { display: flex; flex-direction: column; gap: 8px; }
+.alarm-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+.alarm-item:hover { background: var(--bg-card-hover); }
+.alarm-item.triggered {
+  border-color: var(--accent);
+  animation: alarmFlash 0.5s ease 3;
+}
+@keyframes alarmFlash {
+  0%,100% { box-shadow: 0 0 0 0 var(--accent-dim); }
+  50% { box-shadow: 0 0 20px 4px var(--accent-dim); }
+}
+.alarm-time-text { font-size: 26px; font-weight: 300; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.alarm-label-text { flex: 1; font-size: 13px; color: var(--text-secondary); }
+.alarm-toggle {
+  position: relative; width: 44px; height: 26px;
+  border: none; border-radius: 13px;
+  background: var(--bg-switch-off);
+  cursor: pointer;
+  transition: background 0.25s ease;
+  -webkit-app-region: no-drag;
+}
+.alarm-toggle::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.25s ease;
+}
+.alarm-toggle.on { background: var(--accent); }
+.alarm-toggle.on::after { transform: translateX(18px); }
+.alarm-delete {
+  width: 28px; height: 28px; border: none; border-radius: 7px;
+  background: transparent; color: var(--text-tertiary);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+.alarm-delete:hover { background: var(--danger); color: #fff; }
+
+/* ==================== 模块 D：计时器 & 秒表 ==================== */
+.timer-mode { display: none; flex-direction: column; align-items: center; gap: 20px; }
+.timer-mode.active { display: flex; }
+
+/* 环形进度条 */
+.timer-ring-container { position: relative; width: 200px; height: 200px; }
+.timer-ring { width: 200px; height: 200px; transform: rotate(-90deg); }
+.ring-bg {
+  fill: none; stroke: var(--ring-bg); stroke-width: 8;
+  transition: stroke 0.5s ease;
+}
+.ring-progress {
+  fill: none; stroke: var(--accent); stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear, stroke 0.5s ease;
+}
+.timer-ring-text {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 26px; font-weight: 300; font-variant-numeric: tabular-nums;
+}
+
+/* 时间输入组 */
+.timer-inputs { display: flex; gap: 12px; }
+.time-input-group {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.time-input-group input {
+  width: 56px; padding: 8px 6px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-input); color: var(--text-primary);
+  font-size: 18px; font-weight: 500; font-family: inherit; text-align: center;
+  outline: none;
+  transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+.time-input-group input:focus { border-color: var(--accent); background: var(--bg-input-focus); }
+.time-input-group span { font-size: 11px; color: var(--text-tertiary); }
+/* 隐藏数字输入框的 spinner */
+.time-input-group input::-webkit-inner-spin-button,
+.time-input-group input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* 秒表 */
+.stopwatch-display {
+  font-size: 46px; font-weight: 250; font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em; color: var(--text-primary);
+  transition: color 0.5s ease;
+}
+
+/* 操作按钮 */
+.timer-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* 计次列表 */
+.lap-list {
+  width: 100%; max-height: 160px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.lap-list::-webkit-scrollbar { width: 3px; }
+.lap-list::-webkit-scrollbar-track { background: transparent; }
+.lap-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+.lap-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-card); border-radius: 8px;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.lap-item .lap-index { color: var(--text-tertiary); }
+.lap-item .lap-time { color: var(--text-primary); font-weight: 500; }
+.lap-item .lap-total { color: var(--text-secondary); font-size: 12px; }
+
+/* ==================== 通用按钮 ==================== */
+.btn-primary, .btn-secondary {
+  padding: 8px 20px; border: none; border-radius: 10px;
+  font-size: 13px; font-weight: 600; font-family: inherit;
+  cursor: pointer; transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+.btn-primary {
+  background: var(--accent); color: #fff;
+}
+.btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn-primary:active { filter: brightness(0.92); transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+.btn-secondary {
+  background: var(--bg-btn); color: var(--text-primary);
+}
+.btn-secondary:hover { background: var(--bg-btn-hover); }
+.btn-secondary:active { background: var(--bg-btn-active); }
+.btn-secondary:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+
+/* ==================== 全屏模式 ==================== */
+body.fullscreen {
+  background: var(--bg-body);
+  border-radius: 0; border: none;
+}
+body.fullscreen .titlebar { opacity: 0; pointer-events: none; }
+body.fullscreen .sidebar { display: none; }
+body.fullscreen .content {
+  display: flex; align-items: center; justify-content: center;
+}
+body.fullscreen #panel-clock {
+  display: flex; align-items: center;
+}
+body.fullscreen .sub-tabs { display: none; }
+body.fullscreen .digital-time { font-size: 140px; }
+body.fullscreen .analog-svg { width: 360px; height: 360px; }
+body.fullscreen .flip-card { width: 110px; height: 150px; }
+body.fullscreen .flip-top, body.fullscreen .flip-bottom { font-size: 76px; }
+body.fullscreen .flip-sep { font-size: 90px; line-height: 150px; }
+
+body.fullscreen .panel:not(#panel-clock) { display: none; }
+
+/* 全屏时双击退出提示 */
+body.fullscreen::after {
+  content: ''; position: fixed; inset: 0;
+  background: transparent; z-index: 9999;
+}
+
+/* ==================== 淡入入场 ==================== */
+@keyframes appFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+body { animation: appFadeIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+
+/* ==================== 无闹钟占位 ==================== */
+.empty-state {
+  text-align: center; padding: 32px 16px;
+  color: var(--text-tertiary); font-size: 14px;
 }
